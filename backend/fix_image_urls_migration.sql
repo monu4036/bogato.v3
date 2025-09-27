@@ -106,17 +106,7 @@ SET image_url = CONCAT('/uploads/', image_url)
 WHERE image_url REGEXP '^[0-9]+_.*\\.(jpg|jpeg|png|webp|gif)$';
 
 -- Clean up any featured_image_2 field if it exists (from dual image support)
-UPDATE blogs 
-SET featured_image_2 = '/uploads/1758801057_book-419589_640.jpg'
-WHERE featured_image_2 LIKE '%unsplash.com%' 
-   OR featured_image_2 LIKE '%localhost:5173%';
-
-UPDATE blogs 
-SET featured_image_2 = CONCAT('/uploads/', 
-    SUBSTRING_INDEX(featured_image_2, '/', -1))
-WHERE featured_image_2 LIKE '%1758%' 
-  AND featured_image_2 NOT LIKE '/uploads/%'
-  AND featured_image_2 IS NOT NULL;
+-- Skip this section since featured_image_2 column doesn't exist in current schema
 
 -- Verification queries (commented out for production)
 -- SELECT 'Blogs with fixed images:' as info;
