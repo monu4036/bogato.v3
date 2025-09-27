@@ -141,7 +141,7 @@ const HomePage = ({ initialData, banners }) => {
       <main>
         <div className="min-h-screen bg-gray-50">
           {/* Hero Banner */}
-          <HeroBanner banners={banners} />
+          <HeroBanner banners={banners || []} />
 
           {/* Categories Section - Mobile: Below Hero, Desktop: Left Sidebar */}
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -615,6 +615,17 @@ const HomePage = ({ initialData, banners }) => {
 
 // Use SSR instead of SSG to avoid build-time issues
 export async function getServerSideProps() {
+  let banners = [];
+  
+  try {
+    // Try to fetch banners from the API
+    const bannerResponse = await bannerAPI.getBanners();
+    banners = bannerResponse?.banners || [];
+  } catch (error) {
+    console.warn('Failed to fetch banners in SSR, will use default banner:', error.message);
+    // Leave banners as empty array - HeroBanner component will handle this gracefully
+  }
+
   return {
     props: {
       initialData: {
@@ -623,7 +634,7 @@ export async function getServerSideProps() {
         latestBlogs: [],
         popularBlogs: [],
       },
-      banners: [],
+      banners,
     },
   };
 }

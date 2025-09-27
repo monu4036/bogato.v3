@@ -7,7 +7,7 @@ import { Calendar, Eye, Tag, ExternalLink, ChevronRight, Share2, Twitter, Facebo
 import Header from '../../components/Header'
 import Footer from '../../components/Footer'
 import { blogAPI, utils } from '../../utils/api'
-import { DEFAULT_IMAGES, getImageUrl, handleImageError } from '../../utils/constants'
+import { DEFAULT_IMAGES, getImageUrl, handleImageError } from '../../utils/imageUtils'
 
 // Use SSR for blog posts to avoid build issues
 export async function getServerSideProps({ params }) {

@@ -8,6 +8,9 @@ const HeroBanner = ({ banners = [] }) => {
   const [currentSlide, setCurrentSlide] = useState(0)
   const [isAutoPlaying, setIsAutoPlaying] = useState(true)
 
+  // Ensure banners is always an array
+  const safeBanners = Array.isArray(banners) ? banners : [];
+
   // Default banners if none provided
   const defaultBanners = [
     {
@@ -18,7 +21,7 @@ const HeroBanner = ({ banners = [] }) => {
       link_url: '/blog'
     }
   ]
-  const slides = banners.length > 0 ? banners : defaultBanners
+  const slides = safeBanners.length > 0 ? safeBanners : defaultBanners
 
   // Auto-play functionality
   useEffect(() => {
